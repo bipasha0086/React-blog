@@ -1,0 +1,325 @@
+/* Navbar Styles */
+.navbar {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 16px rgba(196, 164, 249, 0.15), var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.navbar-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.navbar-logo:hover {
+  color: var(--primary-color);
+}
+
+/* Navigation Menu */
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.navbar-item {
+  list-style: none;
+}
+
+.navbar-link {
+  padding: var(--spacing-xs) var(--spacing-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  position: relative;
+}
+
+.navbar-link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+  transform: translateY(-2px);
+}
+
+.navbar-link::after {
+  content: '';
+  position: absolute;
+  left: var(--spacing-md);
+  right: var(--spacing-md);
+  bottom: 4px;
+  height: 2px;
+  background: linear-gradient(135deg, rgba(196,164,249,0), rgba(196,164,249,0.8), rgba(196,164,249,0));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.navbar-link:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Create Post Button */
+.navbar-link-create {
+  background-color: var(--primary-color);
+  color: white;
+  padding: var(--spacing-xs) var(--spacing-md);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(196, 164, 249, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(196, 164, 249, 0);
+  }
+}
+
+.navbar-link-create:hover {
+  background-color: var(--primary-hover);
+  color: white;
+  transform: translateY(-2px) scale(1.05);
+  animation: none;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .navbar-logo {
+    font-size: 1.25rem;
+  }
+
+  .navbar-menu {
+    gap: var(--spacing-xs);
+    flex-wrap: wrap;
+  }
+
+  .navbar-link {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 0.875rem;
+  }
+
+  .navbar-link-create {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  /* Enhanced User Dropdown for Mobile */
+  .user-dropdown {
+    right: 0;
+    min-width: 200px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .dropdown-item {
+    padding: var(--spacing-md) var(--spacing-md);
+    font-size: 1rem;
+    min-height: 48px; /* Touch-friendly */
+  }
+
+  .user-menu-btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+
+  .user-avatar {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+
+  .navbar-logo {
+    font-size: 1.125rem;
+  }
+
+  .navbar-link {
+    font-size: 0.8rem;
+    padding: 6px 8px;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .navbar-menu {
+    gap: 4px;
+  }
+
+  .user-menu-btn {
+    padding: 6px 10px;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .user-avatar {
+    font-size: 1.5rem;
+  }
+
+  .theme-toggle-btn {
+    padding: 6px 10px;
+    font-size: 1.125rem;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Full width dropdown on small mobile */
+  .user-dropdown {
+    right: -10px;
+    min-width: 180px;
+    max-width: 220px;
+  }
+
+  .dropdown-item {
+    padding: 14px var(--spacing-md);
+    font-size: 0.95rem;
+    min-height: 50px;
+  }
+}
+
+/* Theme Toggle Button */
+.theme-toggle-btn {
+  background: none;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--primary-color);
+  transform: rotate(15deg);
+}
+
+/* User Menu */
+.user-menu-container {
+  position: relative;
+}
+
+.user-menu-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--bg-tertiary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all 0.2s;
+}
+
+.user-menu-btn:hover {
+  border-color: var(--primary-color);
+  background-color: var(--bg-primary);
+}
+
+.user-avatar {
+  font-size: 1.5rem;
+}
+
+.user-name {
+  font-size: 0.95rem;
+}
+
+/* User Dropdown */
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background-color: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), var(--shadow-lg);
+  min-width: 180px;
+  z-index: 9999;
+  overflow: visible;
+  animation: dropdownSlide 0.2s ease-out;
+}
+
+@keyframes dropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: none;
+  border: none;
+  text-align: left;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: var(--bg-secondary);
+  color: var(--primary-color);
+}
+
+.logout-item:hover {
+  background-color: #fee;
+  color: var(--danger-color);
+}
+
+/* Sign Up Button */
+.navbar-link-signup {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.navbar-link-signup:hover {
+  background-color: #d97706;
+  color: white;
+}

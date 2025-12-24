@@ -1,0 +1,143 @@
+/* Floating Action Button Styles */
+.fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+}
+
+.fab-container.hidden {
+  transform: translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fab-container.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Main FAB Button */
+.fab-main {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c4a4f9, #a78bfa);
+  border: none;
+  box-shadow: 0 4px 20px rgba(196, 164, 249, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.fab-main .fab-icon {
+  font-size: 24px;
+  color: white;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fab-main:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 28px rgba(196, 164, 249, 0.5);
+}
+
+.fab-main.open {
+  transform: rotate(45deg);
+}
+
+.fab-main.open:hover {
+  transform: rotate(45deg) scale(1.1);
+}
+
+/* FAB Actions Menu */
+.fab-actions {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fab-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-primary);
+  border: 2px solid rgba(196, 164, 249, 0.3);
+  border-radius: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+  animation: slideIn 0.4s ease-out backwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.fab-action:hover {
+  transform: translateX(-4px);
+  border-color: rgba(196, 164, 249, 0.6);
+  box-shadow: 0 6px 24px rgba(196, 164, 249, 0.25);
+}
+
+.fab-action .fab-icon {
+  font-size: 20px;
+}
+
+.fab-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .fab-container {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .fab-main {
+    width: 48px;
+    height: 48px;
+  }
+
+  .fab-main .fab-icon {
+    font-size: 20px;
+  }
+
+  .fab-action {
+    padding: 10px 14px;
+  }
+
+  .fab-label {
+    font-size: 13px;
+  }
+}
